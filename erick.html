@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Verdura | Fresh Vegetarian Experience</title>
+
+        <!-- FAVICON -->
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23b7d39c' d='M53 11C31 12 16 24 12 46c7-8 15-12 24-14-5 5-9 11-12 19 18-4 33-17 34-40 0 0-2 0-5 0z'/%3E%3C/svg%3E"
+        />
+
+        <!-- GOOGLE FONT -->
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Instrument+Serif:ital@1&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            :root {
+                --bg: #0d0f0d;
+                --card: #171a17;
+                --soft-card: #1f241f;
+
+                --green: #c8d8b6;
+                --green-soft: #96ac86;
+                --green-dark: #6d8460;
+
+                --text: #f4f1e8;
+                --muted: #a1a89c;
+
+                --border: rgba(255, 255, 255, 0.07);
+
+                --transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: "Almarai", sans-serif;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                background:
+                    radial-gradient(
+                        circle at top,
+                        rgba(110, 140, 98, 0.18),
+                        transparent 40%
+                    ),
+                    var(--bg);
+
+                color: var(--text);
+
+                overflow-x: hidden;
+            }
+
+            body::before {
+                content: "";
+
+                position: fixed;
+                inset: 0;
+
+                pointer-events: none;
+
+                opacity: 0.03;
+
+                z-index: 9999;
+
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+            }
+
+            img,
+            video {
+                max-width: 100%;
+            }
+
+            section {
+                width: 100%;
+            }
+
+            .container {
+                width: min(1400px, 92%);
+                margin: auto;
+            }
+
+            /* NAVBAR */
+
+            nav {
+                position: fixed;
+
+                top: 24px;
+                left: 50%;
+
+                transform: translateX(-50%);
+
+                z-index: 1000;
+            }
+
+            .nav-pill {
+                display: flex;
+                align-items: center;
+                gap: 34px;
+
+                padding: 16px 28px;
+
+                border-radius: 999px;
+
+                background: rgba(20, 24, 20, 0.7);
+
+                border: 1px solid rgba(255, 255, 255, 0.06);
+
+                backdrop-filter: blur(16px);
+
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            }
+
+            .logo {
+                font-weight: 800;
+                font-size: 1rem;
+
+                color: var(--green);
+
+                letter-spacing: 1px;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 28px;
+            }
+
+            .nav-links a {
+                color: rgba(255, 255, 255, 0.76);
+
+                text-decoration: none;
+
+                position: relative;
+
+                transition: 0.4s;
+            }
+
+            .nav-links a::after {
+                content: "";
+
+                position: absolute;
+
+                left: 0;
+                bottom: -6px;
+
+                width: 0%;
+                height: 1px;
+
+                background: var(--green);
+
+                transition: 0.4s;
+            }
+
+            .nav-links a:hover {
+                color: white;
+            }
+
+            .nav-links a:hover::after {
+                width: 100%;
+            }
+
+            /* HERO */
+
+            .hero {
+                min-height: 100vh;
+
+                padding: 20px;
+            }
+
+            .hero-box {
+                position: relative;
+
+                min-height: 100vh;
+
+                overflow: hidden;
+
+                border-radius: 40px;
+            }
+
+            .hero-video {
+                position: absolute;
+                inset: 0;
+
+                width: 100%;
+                height: 100%;
+
+                object-fit: cover;
+
+                transform: scale(1.08);
+
+                animation: slowZoom 18s linear infinite alternate;
+
+                filter: brightness(0.55) saturate(1);
+            }
+
+            @keyframes slowZoom {
+                from {
+                    transform: scale(1.05);
+                }
+
+                to {
+                    transform: scale(1.15);
+                }
+            }
+
+            .hero-overlay {
+                position: absolute;
+                inset: 0;
+
+                background:
+                    linear-gradient(
+                        to bottom,
+                        rgba(0, 0, 0, 0.2),
+                        rgba(0, 0, 0, 0.75)
+                    ),
+                    radial-gradient(
+                        circle at top right,
+                        rgba(199, 215, 181, 0.14),
+                        transparent 30%
+                    );
+            }
+
+            .floating-leaf {
+                position: absolute;
+
+                width: 120px;
+
+                opacity: 0.08;
+
+                animation: floatLeaf 12s ease-in-out infinite;
+            }
+
+            .leaf-1 {
+                top: 10%;
+                left: 8%;
+            }
+
+            .leaf-2 {
+                right: 8%;
+                bottom: 12%;
+
+                animation-delay: 3s;
+            }
+
+            @keyframes floatLeaf {
+                0% {
+                    transform: translateY(0px) rotate(0deg);
+                }
+
+                50% {
+                    transform: translateY(-20px) rotate(5deg);
+                }
+
+                100% {
+                    transform: translateY(0px) rotate(0deg);
+                }
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 2;
+
+                min-height: 100vh;
+
+                padding: 80px;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .hero-title {
+                font-size: 17vw;
+
+                line-height: 0.85;
+
+                letter-spacing: -0.09em;
+
+                font-weight: 800;
+
+                max-width: 1000px;
+            }
+
+            .hero-title span {
+                color: var(--green);
+            }
+
+            .hero-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 30px;
+            }
+
+            .hero-text {
+                max-width: 450px;
+            }
+
+            .hero-text p {
+                color: rgba(255, 255, 255, 0.82);
+
+                line-height: 1.7;
+
+                margin-bottom: 30px;
+            }
+
+            /* BUTTONS */
+
+            .btn {
+                position: relative;
+
+                overflow: hidden;
+
+                display: inline-flex;
+                align-items: center;
+                gap: 16px;
+
+                padding: 14px 16px 14px 26px;
+
+                border-radius: 999px;
+
+                text-decoration: none;
+
+                color: #111;
+
+                background: var(--green);
+
+                font-weight: 700;
+
+                transition: var(--transition);
+            }
+
+            .btn::before {
+                content: "";
+
+                position: absolute;
+
+                width: 0;
+
+                height: 100%;
+
+                left: 0;
+                top: 0;
+
+                background: rgba(255, 255, 255, 0.3);
+
+                transition: 0.6s;
+            }
+
+            .btn:hover::before {
+                width: 100%;
+            }
+
+            .btn:hover {
+                transform: translateY(-5px) scale(1.02);
+            }
+
+            .btn-icon {
+                width: 42px;
+                height: 42px;
+
+                border-radius: 50%;
+
+                background: #111;
+
+                color: white;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                transition: 0.5s;
+            }
+
+            .btn:hover .btn-icon {
+                transform: rotate(45deg) scale(1.1);
+            }
+
+            /* ABOUT */
+
+            .section {
+                padding: 120px 0;
+            }
+
+            .about-card {
+                background: var(--card);
+
+                border-radius: 40px;
+
+                border: 1px solid var(--border);
+
+                padding: 90px 60px;
+
+                text-align: center;
+
+                position: relative;
+
+                overflow: hidden;
+            }
+
+            .about-card::before {
+                content: "";
+
+                position: absolute;
+
+                width: 500px;
+                height: 500px;
+
+                background: radial-gradient(
+                    rgba(199, 215, 181, 0.08),
+                    transparent 70%
+                );
+
+                top: -250px;
+                right: -200px;
+            }
+
+            .label {
+                letter-spacing: 4px;
+
+                text-transform: uppercase;
+
+                color: var(--green);
+
+                font-size: 0.8rem;
+
+                margin-bottom: 24px;
+            }
+
+            .about-title {
+                font-size: clamp(2.5rem, 5vw, 5.5rem);
+
+                line-height: 1;
+
+                margin-bottom: 34px;
+
+                font-weight: 400;
+            }
+
+            .serif {
+                font-family: "Instrument Serif", serif;
+                font-style: italic;
+            }
+
+            .about-text {
+                max-width: 780px;
+
+                margin: auto;
+
+                color: var(--muted);
+
+                line-height: 1.8;
+            }
+
+            /* FEATURES */
+
+            .section-heading {
+                text-align: center;
+
+                margin-bottom: 70px;
+            }
+
+            .section-heading h2 {
+                font-size: clamp(2.2rem, 5vw, 4.5rem);
+
+                line-height: 1.05;
+
+                margin-bottom: 16px;
+
+                font-weight: 400;
+            }
+
+            .section-heading p {
+                color: var(--muted);
+            }
+
+            .features-grid {
+                display: grid;
+
+                grid-template-columns: repeat(4, 1fr);
+
+                gap: 20px;
+            }
+
+            .card {
+                position: relative;
+
+                min-height: 480px;
+
+                overflow: hidden;
+
+                border-radius: 34px;
+
+                background: var(--soft-card);
+
+                border: 1px solid var(--border);
+
+                transition: var(--transition);
+            }
+
+            .card:hover {
+                transform: translateY(-10px);
+            }
+
+            .card-video {
+                position: absolute;
+                inset: 0;
+
+                width: 100%;
+                height: 100%;
+
+                object-fit: cover;
+
+                filter: brightness(0.7);
+            }
+
+            .card-overlay {
+                position: absolute;
+                inset: 0;
+
+                background: linear-gradient(
+                    to top,
+                    rgba(0, 0, 0, 0.8),
+                    rgba(0, 0, 0, 0.08)
+                );
+            }
+
+            .card-content {
+                position: relative;
+                z-index: 2;
+
+                height: 100%;
+
+                padding: 36px;
+
+                display: flex;
+                flex-direction: column;
+            }
+
+            .card h3 {
+                font-size: 1.8rem;
+
+                font-weight: 400;
+            }
+
+            .checklist {
+                margin-top: auto;
+
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .checklist li {
+                list-style: none;
+
+                color: rgba(255, 255, 255, 0.76);
+
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .check {
+                color: var(--green);
+            }
+
+            /* STATS */
+
+            .stats-grid {
+                display: grid;
+
+                grid-template-columns: repeat(3, 1fr);
+
+                gap: 20px;
+            }
+
+            .stat-box {
+                background: var(--card);
+
+                border: 1px solid var(--border);
+
+                border-radius: 32px;
+
+                padding: 50px;
+            }
+
+            .stat-box h3 {
+                font-size: 4rem;
+
+                color: var(--green);
+
+                margin-bottom: 10px;
+            }
+
+            .stat-box p {
+                color: var(--muted);
+            }
+
+            /* CTA */
+
+            .cta-box {
+                position: relative;
+
+                overflow: hidden;
+
+                background:
+                    radial-gradient(
+                        circle at top right,
+                        rgba(199, 215, 181, 0.14),
+                        transparent 30%
+                    ),
+                    var(--card);
+
+                border-radius: 40px;
+
+                border: 1px solid var(--border);
+
+                padding: 100px 60px;
+
+                text-align: center;
+            }
+
+            .cta-box h2 {
+                font-size: clamp(2.5rem, 5vw, 5rem);
+
+                margin-bottom: 20px;
+
+                line-height: 1;
+            }
+
+            .cta-box p {
+                max-width: 700px;
+
+                margin: auto auto 40px;
+
+                color: var(--muted);
+
+                line-height: 1.7;
+            }
+
+            /* FOOTER */
+
+            footer {
+                padding: 80px 0 40px;
+            }
+
+            .footer-grid {
+                display: flex;
+                justify-content: space-between;
+                gap: 40px;
+
+                flex-wrap: wrap;
+            }
+
+            .footer-brand h3 {
+                font-size: 2rem;
+
+                margin-bottom: 16px;
+            }
+
+            .footer-brand p {
+                max-width: 400px;
+
+                color: var(--muted);
+
+                line-height: 1.7;
+            }
+
+            .footer-links {
+                display: flex;
+                gap: 60px;
+            }
+
+            .footer-column h4 {
+                margin-bottom: 16px;
+            }
+
+            .footer-column a {
+                display: block;
+
+                color: var(--muted);
+
+                margin-bottom: 10px;
+
+                text-decoration: none;
+
+                transition: 0.4s;
+            }
+
+            .footer-column a:hover {
+                color: var(--green);
+
+                transform: translateX(4px);
+            }
+
+            .footer-bottom {
+                margin-top: 60px;
+
+                padding-top: 30px;
+
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .footer-bottom p {
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+            /* REVEAL */
+
+            .reveal {
+                opacity: 0;
+
+                transform: translateY(40px);
+
+                transition:
+                    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+
+            .reveal.active {
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+
+            /* MOBILE */
+
+            @media (max-width: 1100px) {
+                .features-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                .stats-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .hero-bottom {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .nav-pill {
+                    padding: 14px 18px;
+                }
+
+                .nav-links {
+                    display: none;
+                }
+
+                .hero-content {
+                    padding: 40px 26px;
+                }
+
+                .hero-title {
+                    font-size: 24vw;
+                }
+
+                .features-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .about-card,
+                .cta-box {
+                    padding: 60px 28px;
+                }
+
+                .footer-links {
+                    width: 100%;
+
+                    justify-content: space-between;
+                }
+            }
+            /* VIDEO SHOWCASE */
+
+            .video-showcase {
+                display: grid;
+
+                grid-template-columns: 1fr 1.2fr;
+
+                gap: 28px;
+
+                align-items: center;
+            }
+
+            .video-content h2 {
+                font-size: clamp(2.5rem, 5vw, 5rem);
+
+                line-height: 1;
+
+                margin-bottom: 24px;
+
+                font-weight: 400;
+            }
+
+            .video-content p {
+                color: var(--muted);
+
+                line-height: 1.8;
+
+                margin-bottom: 34px;
+
+                max-width: 520px;
+            }
+
+            .video-box {
+                position: relative;
+
+                overflow: hidden;
+
+                border-radius: 36px;
+
+                min-height: 650px;
+
+                border: 1px solid var(--border);
+
+                background: #111;
+            }
+
+            .video-box video {
+                position: absolute;
+
+                inset: 0;
+
+                width: 100%;
+                height: 100%;
+
+                object-fit: cover;
+
+                transition: 1.2s ease;
+            }
+
+            .video-box:hover video {
+                transform: scale(1.06);
+            }
+
+            .video-overlay {
+                position: absolute;
+
+                inset: 0;
+
+                background: linear-gradient(
+                    to top,
+                    rgba(0, 0, 0, 0.72),
+                    rgba(0, 0, 0, 0.1)
+                );
+            }
+
+            .play-badge {
+                position: absolute;
+
+                left: 28px;
+                bottom: 28px;
+
+                z-index: 2;
+
+                padding: 14px 20px;
+
+                border-radius: 999px;
+
+                background: rgba(255, 255, 255, 0.08);
+
+                border: 1px solid rgba(255, 255, 255, 0.08);
+
+                backdrop-filter: blur(10px);
+
+                color: white;
+
+                font-size: 0.9rem;
+
+                letter-spacing: 0.5px;
+            }
+
+            /* MOBILE */
+
+            @media (max-width: 980px) {
+                .video-showcase {
+                    grid-template-columns: 1fr;
+                }
+
+                .video-box {
+                    min-height: 480px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- NAV -->
+
+        <nav>
+            <div class="nav-pill">
+                <div class="logo">Verdura</div>
+
+                <div class="nav-links">
+                    <a href="#">About</a>
+                    <a href="#">Menu</a>
+                    <a href="#">Organic</a>
+                    <a href="#">Catering</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+
+        <section class="hero">
+            <div class="hero-box">
+                <video class="hero-video" autoplay muted loop playsinline>
+                    <source
+                        src="mixkit-52459-video-52459-hd-ready.mp4"
+                        type="video/mp4"
+                    />
+                </video>
+
+                <div class="hero-overlay"></div>
+
+                <img
+                    class="floating-leaf leaf-1"
+                    src="https://cdn-icons-png.flaticon.com/512/766/766318.png"
+                />
+
+                <img
+                    class="floating-leaf leaf-2"
+                    src="https://cdn-icons-png.flaticon.com/512/766/766318.png"
+                />
+
+                <div class="hero-content">
+                    <div>
+                        <h1 class="hero-title reveal">
+                            Fresh <span>Life</span>
+                        </h1>
+                    </div>
+
+                    <div class="hero-bottom reveal">
+                        <div class="hero-text">
+                            <p>
+                                Fresh vegetarian bowls, artisan salad, organic
+                                greens, and cinematic dining experience crafted
+                                for modern healthy living.
+                            </p>
+
+                            <a href="#" class="btn">
+                                Explore Menu
+
+                                <div class="btn-icon">→</div>
+                            </a>
+                        </div>
+
+                        <a href="#" class="btn">
+                            Reserve Table
+
+                            <div class="btn-icon">+</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+
+        <section class="section">
+            <div class="container">
+                <div class="about-card reveal">
+                    <div class="label">Organic Vegetarian Kitchen</div>
+
+                    <h2 class="about-title">
+                        Healthy food should feel
+                        <span class="serif">warm and alive.</span>
+                    </h2>
+
+                    <p class="about-text">
+                        Verdura collaborates with local farmers and creative
+                        chefs to craft premium vegetarian meals using fresh
+                        organic ingredients, modern flavor balance, and visual
+                        presentation that feels calm and immersive.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading reveal">
+                    <h2>Crafted for modern healthy living.</h2>
+
+                    <p>
+                        Every bowl combines fresh ingredients, elegant plating,
+                        and balanced nutrition.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="card reveal">
+                        <video
+                            class="card-video"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                        >
+                            <source
+                                src="100348-video-720.mp4"
+                                type="video/mp4"
+                            />
+                        </video>
+
+                        <div class="card-overlay"></div>
+
+                        <div
+                            class="card-content"
+                            style="justify-content: flex-end"
+                        >
+                            <h3>Organic fresh greens.</h3>
+                        </div>
+                    </div>
+
+                    <div class="card reveal">
+                        <video
+                            class="card-video"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                        >
+                            <source
+                                src="mixkit-presentation-of-many-fruits-and-vegetables-10421-hd-ready.mp4"
+                                type="video/mp4"
+                            />
+                        </video>
+
+                        <div class="card-overlay"></div>
+
+                        <div
+                            class="card-content"
+                            style="justify-content: flex-end"
+                        >
+                            <h3>Handcrafted healthy bowls.</h3>
+                        </div>
+                    </div>
+
+                    <div class="card reveal">
+                        <video
+                            class="card-video"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                        >
+                            <source
+                                src="mixkit-rinsing-strawberries-apples-and-grapes-holding-hands-10434-hd-ready.mp4"
+                                type="video/mp4"
+                            />
+                        </video>
+
+                        <div class="card-overlay"></div>
+
+                        <div
+                            class="card-content"
+                            style="justify-content: flex-end"
+                        >
+                            <h3>You know what? You are what you eat</h3>
+                        </div>
+                    </div>
+
+                    <div class="card reveal">
+                        <div class="card-content">
+                            <h3>Calm Experience</h3>
+
+                            <ul class="checklist">
+                                <li>
+                                    <span class="check">✓</span>
+                                    Minimal interior
+                                </li>
+
+                                <li>
+                                    <span class="check">✓</span>
+                                    Relaxing atmosphere
+                                </li>
+
+                                <li>
+                                    <span class="check">✓</span>
+                                    Easy reservation
+                                </li>
+
+                                <li>
+                                    <span class="check">✓</span>
+                                    Grab now! Verdura!
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+
+        <!-- VIDEO SHOWCASE SECTION -->
+
+        <section class="section">
+            <div class="container">
+                <div class="video-showcase reveal">
+                    <div class="video-content">
+                        <div class="label">Fresh Visual Experience</div>
+
+                        <h2>
+                            Every ingredient tells
+                            <span class="serif">a calmer story.</span>
+                        </h2>
+
+                        <p>
+                            Watch how Verdura prepares every bowl with fresh
+                            organic ingredients, natural textures, and modern
+                            plating crafted for a healthier dining experience.
+                        </p>
+
+                        <a href="#" class="btn">
+                            Watch Experience
+
+                            <div class="btn-icon">→</div>
+                        </a>
+                    </div>
+
+                    <div class="video-box">
+                        <video autoplay muted loop playsinline>
+                            <source
+                                src="mixkit-52458-video-52458-hd-ready.mp4"
+                                type="video/mp4"
+                            />
+                        </video>
+
+                        <div class="video-overlay"></div>
+
+                        <div class="play-badge">▶ Fresh Process</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+
+        <section class="section">
+            <div class="container">
+                <div class="cta-box reveal">
+                    <h2>
+                        Eat better.
+                        <span class="serif">Feel lighter.</span>
+                    </h2>
+
+                    <p>
+                        Discover handcrafted vegetarian bowls with cinematic
+                        atmosphere, fresh ingredients, and premium healthy
+                        dining experience.
+                    </p>
+
+                    <a href="#" class="btn">
+                        Start Your Experience
+
+                        <div class="btn-icon">→</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <h3>Verdura</h3>
+
+                        <p>
+                            Premium vegetarian dining experience with fresh
+                            organic ingredients, calm ambience, and modern
+                            healthy lifestyle approach.
+                        </p>
+                    </div>
+
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4>Navigation</h4>
+
+                            <a href="#">About</a>
+                            <a href="#">Menu</a>
+                            <a href="#">Reservation</a>
+                            <a href="#">Contact</a>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4>Social</h4>
+
+                            <a href="#">Instagram</a>
+                            <a href="#">TikTok</a>
+                            <a href="#">YouTube</a>
+                            <a href="#">Pinterest</a>
+                        </div>
+
+                        <div class="footer-column">
+                            <h4>Contact</h4>
+
+                            <a href="#">hello@verdura.com</a>
+                            <a href="#">+62 812 3456 7890</a>
+                            <a href="#">Jakarta, Indonesia</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>© 2026 Verdura. All rights reserved.</p>
+
+                    <p>Crafted with organic simplicity.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // REVEAL ANIMATION
+
+            const reveals = document.querySelectorAll(".reveal");
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("active");
+                        }
+                    });
+                },
+                {
+                    threshold: 0.15,
+                },
+            );
+
+            reveals.forEach((el) => observer.observe(el));
+
+            // BUTTON PARALLAX
+
+            document.querySelectorAll(".btn").forEach((btn) => {
+                btn.addEventListener("mousemove", (e) => {
+                    const rect = btn.getBoundingClientRect();
+
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    btn.style.setProperty("--x", `${x}px`);
+                    btn.style.setProperty("--y", `${y}px`);
+                });
+            });
+
+            // NAV SCROLL EFFECT
+
+            window.addEventListener("scroll", () => {
+                const nav = document.querySelector(".nav-pill");
+
+                if (window.scrollY > 50) {
+                    nav.style.background = "rgba(15,15,15,0.92)";
+                    nav.style.transform = "scale(0.97)";
+                } else {
+                    nav.style.background = "rgba(20,24,20,0.7)";
+                    nav.style.transform = "scale(1)";
+                }
+            });
+        </script>
+    </body>
+</html>
